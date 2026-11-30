@@ -416,4 +416,52 @@ describe("config.lists", function()
       assert.are.same({ 2, 7 }, vim.api.nvim_win_get_cursor(0))
     end)
   end)
+
+  describe("toggle_checkboxes", function()
+    local function toggled(lines, first, last)
+      vim.api.nvim_buf_set_lines(0, 0, -1, false, lines)
+      L.toggle_checkboxes(first, last)
+      return vim.api.nvim_buf_get_lines(0, 0, -1, false)
+    end
+
+    it("checks every checkbox in the range when any is unchecked", function()
+      assert.are.same({ "- [x] a", "- [x] b", "- [x] c", "- [ ] d" },
+        toggled({ "- [ ] a", "- [x] b", "- [ ] c", "- [ ] d" }, 1, 3))
+    end)
+
+    it("unchecks them when all are checked", function()
+      assert.are.same({ "- [ ] a", "- [ ] b", "- [x] c" },
+        toggled({ "- [x] a", "- [X] b", "- [x] c" }, 1, 2))
+    end)
+
+    it("skips lines without a checkbox", function()
+      assert.are.same({ "- [x] a", "- b", "", "para", "- [Link](http://x)", "- [x] c" },
+        toggled({ "- [ ] a", "- b", "", "para", "- [Link](http://x)", "- [ ] c" }, 1, 6))
+    end)
+
+    it("does not toggle the parent of a plain item in the range", function()
+      assert.are.same({ "- [ ] a", "    - b", "    - [x] c", "    - [ ] d" },
+        toggled({ "- [ ] a", "    - b", "    - [ ] c", "    - [ ] d" }, 2, 3))
+    end)
+
+    it("sets descendants below the range", function()
+      assert.are.same({ "- [x] a", "- [x] b", "    - [x] c" },
+        toggled({ "- [ ] a", "- [ ] b", "    - [ ] c" }, 1, 2))
+    end)
+
+    it("updates ancestors above the range", function()
+      assert.are.same({ "- [x] a", "    - [x] b", "    - [x] c" },
+        toggled({ "- [ ] a", "    - [ ] b", "    - [ ] c" }, 2, 3))
+      assert.are.same({ "- [ ] a", "    - [ ] b", "    - [ ] c" },
+        toggled({ "- [x] a", "    - [x] b", "    - [x] c" }, 2, 3))
+    end)
+
+    it("works inside a blockquote", function()
+      assert.are.same({ "> - [x] a", "> - [x] b" }, toggled({ "> - [ ] a", "> - [x] b" }, 1, 2))
+    end)
+
+    it("does nothing without a checkbox in the range", function()
+      assert.are.same({ "- a", "para" }, toggled({ "- a", "para" }, 1, 2))
+    end)
+  end)
 end)

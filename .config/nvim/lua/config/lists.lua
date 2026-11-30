@@ -216,37 +216,65 @@ local function checked(item)
   return item.checkbox ~= '[ ]'
 end
 
--- Toggle the checkbox for `row` (see checkbox_row). Checkbox descendants
--- take the new state. Each checkbox ancestor is then checked when all of
--- its direct checkbox children are checked, unchecked otherwise. The cursor
--- does not move.
-function M.toggle_checkbox(row)
-  local target = M.checkbox_row(row)
-  if not target then return end
-  local cursor = vim.api.nvim_win_get_cursor(0)
-  local _, _, item = line_item(target)
-  local state = not checked(item)
+-- The rows <leader>x toggles for lines `first` to `last`. One line is its
+-- checkbox_row. Several lines are the checkbox items among them, with no
+-- parent fallback.
+function M.checkbox_rows(first, last)
+  if first > last then first, last = last, first end
+  if first == last then return { M.checkbox_row(first) } end
+  local rows = {}
+  for lnum = first, last do
+    local _, _, item = line_item(lnum)
+    if item and item.checkbox then rows[#rows + 1] = lnum end
+  end
+  return rows
+end
 
-  set_checkbox(target, state)
-  for _, d in ipairs(descendants(target)) do
-    set_checkbox(d.row, state)
+-- Toggle the checkboxes for lines `first` to `last` (see checkbox_rows).
+-- They are all checked when any is unchecked, else all unchecked. Checkbox
+-- descendants take the new state. Each checkbox ancestor is then checked
+-- when all of its direct checkbox children are checked, unchecked otherwise.
+-- The cursor does not move.
+function M.toggle_checkboxes(first, last)
+  local rows = M.checkbox_rows(first, last)
+  if #rows == 0 then return end
+  local cursor = vim.api.nvim_win_get_cursor(0)
+
+  local state = false
+  for _, row in ipairs(rows) do
+    local _, _, item = line_item(row)
+    if not checked(item) then state = true end
   end
 
-  local prow, pitem = parent_row(target)
-  while prow and pitem.checkbox do
-    local all = true
-    for _, d in ipairs(descendants(prow)) do
-      if d.direct and d.item.checkbox and not checked(d.item) then all = false end
+  for _, row in ipairs(rows) do
+    set_checkbox(row, state)
+    for _, d in ipairs(descendants(row)) do
+      set_checkbox(d.row, state)
     end
-    set_checkbox(prow, all)
-    prow, pitem = parent_row(prow)
+  end
+
+  -- Bottom up, so a nested ancestor settles before the ones above it.
+  for i = #rows, 1, -1 do
+    local prow, pitem = parent_row(rows[i])
+    while prow and pitem.checkbox do
+      local all = true
+      for _, d in ipairs(descendants(prow)) do
+        if d.direct and d.item.checkbox and not checked(d.item) then all = false end
+      end
+      set_checkbox(prow, all)
+      prow, pitem = parent_row(prow)
+    end
   end
   vim.api.nvim_win_set_cursor(0, cursor)
 end
 
--- 'operatorfunc' target for the <leader>x mapping.
+function M.toggle_checkbox(row)
+  M.toggle_checkboxes(row, row)
+end
+
+-- 'operatorfunc' target for the <leader>x mappings.
 function M.toggle_checkbox_operator()
-  M.toggle_checkbox(vim.api.nvim_win_get_cursor(0)[1])
+  M.toggle_checkboxes(vim.fn.line("'["), vim.fn.line("']"))
 end
 
 -- Renumber the ordered list block around the cursor line. The block is the

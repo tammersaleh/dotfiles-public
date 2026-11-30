@@ -291,15 +291,23 @@ vim.keymap.set('i', '<CR>', '<C-]><Plug>(config-lists-newline)', { buffer = true
 vim.keymap.set('i', '<C-CR>', '<CR>', { buffer = true, desc = "Newline without a bullet" })
 vim.keymap.set('n', 'o', 'A<Plug>(config-lists-newline)', { buffer = true, remap = true, desc = "New list item or quote line below" })
 
--- Toggle the checkbox of this item or its parent (lua/config/lists.lua).
--- g@ with 'operatorfunc' makes the toggle repeat with `.`. Without a target
--- the mapping is a no-op, so the previous `.` command survives.
-vim.keymap.set('n', '<Plug>(config-lists-toggle-checkbox)', function()
-  if not lists.checkbox_row(vim.fn.line('.')) then return '' end
+-- Toggle the checkbox of this item or its parent, or every checkbox in the
+-- selection (lua/config/lists.lua). g@ with 'operatorfunc' makes the toggle
+-- repeat with `.`. Without a target the mapping does nothing (in visual
+-- mode it only ends the selection), so the previous `.` command survives.
+local function toggle_checkbox_keys(first, last, keys, fallback)
+  if #lists.checkbox_rows(first, last) == 0 then return fallback end
   vim.go.operatorfunc = "v:lua.require'config.lists'.toggle_checkbox_operator"
-  return 'g@l'
+  return keys
+end
+vim.keymap.set('n', '<Plug>(config-lists-toggle-checkbox)', function()
+  return toggle_checkbox_keys(vim.fn.line('.'), vim.fn.line('.'), 'g@l', '')
 end, { expr = true, desc = "Toggle checkbox" })
+vim.keymap.set('x', '<Plug>(config-lists-toggle-checkbox)', function()
+  return toggle_checkbox_keys(vim.fn.line('v'), vim.fn.line('.'), 'g@', '<Esc>')
+end, { expr = true, desc = "Toggle checkboxes" })
 vim.keymap.set('n', '<leader>x', '<Plug>(config-lists-toggle-checkbox)', { buffer = true, remap = true, desc = "Toggle checkbox" })
+vim.keymap.set('x', '<leader>x', '<Plug>(config-lists-toggle-checkbox)', { buffer = true, remap = true, desc = "Toggle checkboxes" })
 
 -------------------------------------------------------------------------------
 -- Options
