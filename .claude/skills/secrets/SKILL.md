@@ -43,7 +43,7 @@ Claude creates the item and its field structure but never sees or types the secr
 
 3. Tammer opens 1Password, presses `shift-cmd-R` to reload its database (items Claude created through the CLI do not appear until the app re-syncs), then opens the item and replaces each `REPLACE_ME`. Field type must stay `Password` (concealed) or envsec skips it.
 
-4. Tammer tells Claude the values are in. Claude runs `envsec sync` (a keychain-unlock or Touch ID prompt), then `envsec check` to confirm every var reports `ok`. For the current session, `eval "$(envsec env)"`; Tammer's own new shells pick the vars up automatically.
+4. Tammer tells Claude the values are in. New fields are untrusted: `envsec sync` skips them and prints a `source_id` (`src_...`) for each. Claude never runs `envsec trust`. Claude gives Tammer the command `envsec trust <source-id> ...` for only the new fields, and Tammer runs it (it trusts, then syncs). Claude then runs `envsec check` to confirm every new var reports `ok`. For the current session, `eval "$(envsec env)"`; Tammer's own new shells pick the vars up automatically.
 
 ## Rotating a secret
 
