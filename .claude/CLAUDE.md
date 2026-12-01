@@ -24,7 +24,7 @@ This applies to your output in chat, README's, internal documentation, Git commi
 - Preserve identifiers, commands, paths, units, and quoted text exactly.
 - Pronouns ("it", "this") need an unmistakable referent.
 - State uncertainty directly.  Distinguish verified results from assumptions and unfinished work.
-- Always leave a blank line between blocks, in every medium (Google Docs, Confluence, Slack, email, markdown, anything else).  That means between two paragraphs, and before every list and every table, including one that directly follows a heading.  A single newline between paragraphs is hard to read. (Tammer, 2026-11-24)
+- Always leave a blank line between blocks, in every medium (Google Docs, Confluence, Slack, email, markdown, anything else).  That means between two paragraphs, and before and after every list and every table, including one that directly follows a heading.  A single newline between paragraphs is hard to read. (Tammer, 2026-11-24)
 
 ## No AI Slop
 - Never say "honest" or "load bearing"
@@ -53,7 +53,7 @@ This applies to your output in chat, README's, internal documentation, Git commi
 - Favor actual headings over bolded text.  ie `### Important` instead of `**important**`
 - Never use the emdash (`—`).  Always use regular dash (`-`) instead.
 - Never hard-wrap prose.  One paragraph or list item per line; my editor soft-wraps.
-- ALWAYS include a completely blank line between paragraphs/headings and bulleted lists.  Just like how it's done in this doc.
+- ALWAYS include a completely blank line before and after every bulleted list, separating it from the surrounding paragraphs/headings.  Just like how it's done in this doc.
 - Add appropriate language tags to all code blocks.
 - When I ask to render the markdown, I want you to use the `mark` CLI to show it to me (`mark path/to/file.md`).
 
