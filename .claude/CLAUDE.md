@@ -25,6 +25,7 @@ This applies to your output in chat, README's, internal documentation, Git commi
 - Pronouns ("it", "this") need an unmistakable referent.
 - State uncertainty directly.  Distinguish verified results from assumptions and unfinished work.
 - Always leave a blank line between blocks, in every medium (Google Docs, Confluence, Slack, email, markdown, anything else).  That means between two paragraphs, and before and after every list and every table, including one that directly follows a heading.  A single newline between paragraphs is hard to read. (Tammer, 2026-11-24)
+- Put two spaces after the end of a sentence.  When editing existing text, never collapse double spaces to single. (Tammer, 2026-12-01)
 
 ## No AI Slop
 - Never say "honest" or "load bearing"
