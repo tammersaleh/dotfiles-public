@@ -9,6 +9,7 @@
 - No corporate speak or overly polite language
 - Treat me like a colleague, not a customer
 - **Full paths in run/login instructions**: When you hand me a command to run myself (a script login, a one-off invocation), always give absolute/full paths (e.g. `~/brain/cw/scripts/gong-fetch/gong_fetch.py`), never a `cd`-then-relative form. I run these from any directory.
+- **No time estimates**: Never estimate how long work will take (hours, days, "half a day"), in chat, plans, or documents.  The estimates are always wrong. (Tammer, 2026-12-01)
 - **Walk through items one at a time**: When I ask you to "walk me through" or "take me through" items, present them one at a time for conversation - not all at once. And whenever you have multiple items to present, first ask whether I want to walk through them one at a time before dumping them. I almost always do.  And when I give you actions for each item, record them. Do not immediately act upon them. Record them in your internal task list, walk through the rest of the items, and then when we're done, take action. Never advance to the next item on your own, not even after answering a follow-up question. Stay on the current item until I explicitly say I'm satisfied or say "next". (Tammer, 2026-10-16)
 
 # Prose
