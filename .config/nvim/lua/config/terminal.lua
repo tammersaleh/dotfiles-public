@@ -18,11 +18,13 @@ local function title_to_string(title)
   return (title:gsub('%%', '%%%%'))
 end
 
--- A terminal buffer name is "term://{cwd}//{pid}:{command}". Match "claude" in
--- the command only, never the cwd (the cwd is often ~/.claude).
-function M.is_claude_terminal(bufname)
+-- A terminal buffer name is "term://{cwd}//{pid}:{command}". Match an agent
+-- ("claude" or "codex") in the command only, never the cwd (the cwd is often
+-- ~/.claude or ~/.codex).
+function M.is_agent_terminal(bufname)
   local command = bufname:match('//%d+:(.*)$')
-  return command ~= nil and command:find('claude', 1, true) ~= nil
+  if command == nil then return false end
+  return command:find('claude', 1, true) ~= nil or command:find('codex', 1, true) ~= nil
 end
 
 -- Function to save the last mode (used by splits.lua too, but defined locally here for terminal windows)
@@ -67,7 +69,7 @@ vim.api.nvim_create_autocmd('TermOpen', {
 -- when Neovim updates b:term_title. Non-Claude terminals are ignored.
 vim.api.nvim_create_autocmd('TermRequest', {
   callback = function(ev)
-    if not M.is_claude_terminal(vim.api.nvim_buf_get_name(ev.buf)) then
+    if not M.is_agent_terminal(vim.api.nvim_buf_get_name(ev.buf)) then
       return
     end
     local seq = ev.data and ev.data.sequence or ''
@@ -98,12 +100,12 @@ vim.api.nvim_create_autocmd('TermRequest', {
 })
 
 -- True if a Claude terminal other than exclude_buf is still open.
-local function any_claude_terminal_left(exclude_buf)
+local function any_agent_terminal_left(exclude_buf)
   for _, buf in ipairs(vim.api.nvim_list_bufs()) do
     if buf ~= exclude_buf
       and vim.api.nvim_buf_is_loaded(buf)
       and vim.bo[buf].buftype == 'terminal'
-      and M.is_claude_terminal(vim.api.nvim_buf_get_name(buf)) then
+      and M.is_agent_terminal(vim.api.nvim_buf_get_name(buf)) then
       return true
     end
   end
@@ -117,7 +119,7 @@ end
 vim.api.nvim_create_autocmd('TermClose', {
   callback = function(args)
     local buf = args.buf
-    if not any_claude_terminal_left(buf) then
+    if not any_agent_terminal_left(buf) then
       vim.o.titlestring = ''
     end
     vim.schedule(function()

@@ -14,3 +14,12 @@ cl() {
     nvim -c "terminal claude $*"
   fi
 }
+
+# Codex, same shape as cl: inside nvim run it directly, otherwise open it in an nvim terminal.
+cx() {
+  if [[ -v NVIM ]]; then
+    codex "$@"
+  else
+    nvim -c "terminal codex $*"
+  fi
+}
