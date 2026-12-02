@@ -6,7 +6,7 @@ in his wrapping nvim instead of editing it yourself. Use the `open-in-vim`
 skill.
 
 Only works inside an nvim `:terminal` (the `$NVIM` env var is set). Always go
-through the guarded wrapper `~/.claude/skills/open-in-vim/v-open` - never call
+through the guarded wrapper `~/.agents/skills/open-in-vim/v-open` - never call
 plain `v`, which launches a blocking editor when `$NVIM` is unset. If the
 wrapper refuses (`$NVIM` unset), say so and edit with the normal tools.
 
@@ -37,7 +37,7 @@ A disk read misses edits Tammer hasn't saved. Before any write to a file opened
 for him, run:
 
 ```bash
-~/.claude/skills/open-in-vim/v-modified <path> [path...]
+~/.agents/skills/open-in-vim/v-modified <path> [path...]
 ```
 
 - Exit 0: no unsaved changes. Proceed.

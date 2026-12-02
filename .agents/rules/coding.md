@@ -8,9 +8,9 @@ For any non-trivial plan, always store that plan in a Markdown file locally so w
 
 Always keep the plan up to date. Record decisions as they're made, mark steps complete as they finish, append discoveries that change the plan. A plan that drifts from reality is worse than no plan - the next session trusts what's written. Update inline as you work, not at the end.
 
-## Use Codex for planning and reviews
+## Get a second opinion from the other model
 
-For any significant planning AND for code reviews, engage Codex via the `codex-planning` skill (`codex exec`). This is mandatory, not optional - load the skill and start a thread before committing to an approach or delivering a review.
+For any significant planning AND for code reviews, engage the other AI model via the `second-opinion` skill. Claude Code asks Codex, Codex asks Claude. This is mandatory, not optional - load the skill and start a thread before committing to an approach or delivering a review.
 
 ## IMPORTANT: verify all bugs before fixing
 
@@ -20,9 +20,9 @@ Don't just trust the output I give you from a bug report. Whenever possible, run
 
 Always favor well-designed solutions over hacks, even if that requires extra planning and a little more implementation. Instead of writing code to work around a poor design or misconfigured system, suggest to me how we can improve the surrounding design or configuration first.
 
-## Update CLAUDE.md
+## Update AGENTS.md
 
-For any change, ask yourself if there's an update to the local CLAUDE.md file that should happen at the same time. If one doesn't exist, offer to create it.
+For any change, ask yourself if there's an update to the repo's instruction file that should happen at the same time. The file is `AGENTS.md`, or `CLAUDE.md` in a repo that has not been renamed yet. If one doesn't exist, offer to create `AGENTS.md`.
 
 ## Pushing to remotes
 

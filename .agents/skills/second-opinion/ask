@@ -1,0 +1,73 @@
+#!/usr/bin/env bash
+
+set -Eeuo pipefail
+shopt -s inherit_errexit
+trap 'echo "$0 failed at line $LINENO: $BASH_COMMAND"' ERR
+[[ -v DEBUG ]] && set -x
+
+# No cd: the other model reads the repository in the caller's directory.
+here=$(cd "$(dirname "$0")" && pwd)
+instructions="$here/planner.md"
+
+main() {
+  [[ $# -eq 3 && $1 == --via ]] || usage "Wrong arguments"
+  local via=$2 thread=$3
+  mkdir -p "$thread"
+  rm -f "$thread/reply.md"
+
+  case "$via" in
+    codex) ask_codex "$thread" ;;
+    claude) ask_claude "$thread" ;;
+    *) usage "Unknown model '$via'" ;;
+  esac
+
+  [[ -s "$thread/reply.md" ]] || { echo "$0: no reply. See $thread" >&2; exit 1; }
+  cat "$thread/reply.md"
+}
+
+ask_codex() {
+  local thread=$1
+  local -a cmd=(codex --profile planner
+    --config "developer_instructions=$(jq --raw-input --slurp . "$instructions")" exec)
+  if [[ -s "$thread/thread_id" ]]; then
+    cmd+=(resume --json --skip-git-repo-check --output-last-message "$thread/reply.md" "$(cat "$thread/thread_id")" -)
+  else
+    cmd+=(--json --skip-git-repo-check --cd "$PWD" --output-last-message "$thread/reply.md" -)
+  fi
+  "${cmd[@]}" > "$thread/events.jsonl"
+  [[ -s "$thread/thread_id" ]] ||
+    jq --exit-status --raw-output 'select(.type=="thread.started").thread_id' "$thread/events.jsonl" > "$thread/thread_id"
+}
+
+ask_claude() {
+  local thread=$1
+  local -a cmd=(claude --print --permission-mode plan --disallowed-tools "Edit,Write,NotebookEdit"
+    --output-format json --append-system-prompt-file "$instructions")
+  [[ -s "$thread/thread_id" ]] && cmd+=(--resume "$(cat "$thread/thread_id")")
+  "${cmd[@]}" > "$thread/out.json"
+  jq --exit-status --raw-output '.session_id' "$thread/out.json" > "$thread/thread_id"
+  jq --raw-output '.result // empty' "$thread/out.json" > "$thread/reply.md"
+}
+
+usage() {
+  [[ $# -gt 0 ]] && echo "  ERROR: $*"
+  local me
+  me=$(basename "$0")
+  cat <<-EOF
+
+  USAGE: $me --via codex|claude THREAD_DIR < prompt
+
+  Ask the other model for a read-only second opinion.  The prompt is read
+  from stdin and the reply is printed.  THREAD_DIR holds the thread state:
+  the first call starts a thread, later calls with the same directory
+  continue it.
+
+  Examples:
+
+    $me --via codex scratchpad/second-opinion/auth-design < prompt.md
+    $me --via claude scratchpad/second-opinion/auth-design <<< "What about X?"
+	EOF
+  exit 1
+}
+
+main "$@"

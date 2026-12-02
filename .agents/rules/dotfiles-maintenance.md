@@ -1,6 +1,6 @@
 # Dotfiles Maintenance
 
-`~/dotfiles/public` is a git repo. `~/.claude`, `~/packages`, and friends symlink into it.
+`~/dotfiles/public` is a git repo. `~/.agents`, `~/.claude`, `~/.codex`, `~/packages`, and friends symlink into it.
 
 ## Commit and push after package changes
 

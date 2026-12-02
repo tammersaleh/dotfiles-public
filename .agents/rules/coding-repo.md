@@ -1,12 +1,3 @@
----
-paths:
-  - "**/*.{go,py,rs,ts,tsx,js,jsx,rb,sh,zsh,bash,lua,zig,c,cc,cpp,h,hpp,java,kt,swift,scala,clj,ex,exs,erl,hs,ml,pl,php,sql}"
-  - "**/Cargo.toml"
-  - "**/package.json"
-  - "**/go.mod"
-  - "**/pyproject.toml"
----
-
 # Code repos
 
 ## Where
