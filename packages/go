@@ -54,12 +54,13 @@ brew update
 brew bundle install --quiet
 brew bundle cleanup --force --quiet
 
-# Skills live in ~/.agents/skills as plain directories, listed in skills.txt.
-# The skills CLI deletes and recreates a skill dir on every install and
-# update, so nothing under ~/.agents may be a dotfiles symlink.
+# Skills from skills.txt live in ~/.agents/skills as plain directories. The
+# skills CLI deletes and recreates a skill dir on every install and update.
+# Hand-written skills are per-skill dotfiles symlinks beside them. The two
+# parent directories must stay real.
 for p in "$HOME/.agents" "$HOME/.agents/skills"; do
   if [[ -L "$p" ]]; then
-    echo "$0: $p is a symlink (-> $(readlink "$p")); skills must not live in dotfiles. Remove it and rerun." >&2
+    echo "$0: $p is a symlink (-> $(readlink "$p")); it must be a real directory. Remove it, mkdir -p it, run dfm install, and rerun." >&2
     exit 1
   fi
 done
