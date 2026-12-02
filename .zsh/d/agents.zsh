@@ -1,17 +1,25 @@
 # https://code.claude.com/docs/en/agent-teams
 export CLAUDE_CODE_EXPERIMENTAL_AGENT_TEAMS=1
 export CLAUDE_CODE_HIDE_ACCOUNT_INFO=1
-alias cb="cd ~/brain/* && cl"
+# Which agent `cl` starts: claude or codex.  Override for one launch with
+# `CODING_AGENT=codex cl`.
+export CODING_AGENT=${CODING_AGENT:-claude}
+
+# The brain repo is not set up for Codex yet, so cb always starts Claude.
+alias cb="cd ~/brain/* && CODING_AGENT=claude cl"
 alias kb=cb
+
+# Start $CODING_AGENT.  Inside nvim run it directly, otherwise open it in an
+# nvim terminal.  Arguments pass through untranslated.
 cl() {
+  case "$CODING_AGENT" in
+    claude|codex) ;;
+    *) echo "cl: CODING_AGENT must be claude or codex, got '$CODING_AGENT'" >&2; return 1 ;;
+  esac
   if [[ -v NVIM ]]; then
-    # Already in a neovim terminal, just run claude directly
-    [ -v DEBUG ] && echo "In nvim already, running claude"
-    claude "$@"
+    "$CODING_AGENT" "$@"
   else
-    # Not in nvim, launch nvim with terminal and run claude
-    [ -v DEBUG ] && echo "Launching nvim with claude"
-    nvim -c "terminal claude $*"
+    nvim -c "terminal $CODING_AGENT $*"
   fi
 }
 
