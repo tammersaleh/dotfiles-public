@@ -5,7 +5,8 @@ tags.*
 .*\.swp
 \.envrc
 README\.md
-CLAUDE\.md
+^/AGENTS\.md
+^/CLAUDE\.md
 post-pull.sh
 fresh-install.sh
 \.claude/settings\.local\.json
