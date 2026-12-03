@@ -10,6 +10,8 @@ through the guarded wrapper `~/.agents/skills/open-in-vim/v-open` - never call
 plain `v`, which launches a blocking editor when `$NVIM` is unset. If the
 wrapper refuses (`$NVIM` unset), say so and edit with the normal tools.
 
+Never invoke `nvr` directly. Use `v-open` to open splits and `v-modified` to check for unsaved edits. After editing a draft on disk, let nvim reload it normally.
+
 ## Proactively offer to open new drafts
 
 Whenever you create a markdown file or any text file for Tammer to

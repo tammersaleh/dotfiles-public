@@ -155,7 +155,7 @@ Each line below names a rule file. Read the file before doing the work it covers
 
 - IMPORTANT: Before granting access or changing permissions in any system, read `~/.agents/rules/access-grants.md`.
 - IMPORTANT: Before changing anything under `~/dotfiles` or installing a package or skill, read `~/.agents/rules/dotfiles-maintenance.md`.
-- IMPORTANT: When I want to edit a file by hand, when you create a file for me to review, and before any write to a file you opened for me, read `~/.agents/rules/open-in-vim.md`.
+- IMPORTANT: When I want to edit a file by hand, when you create a file for me to review, and before any write to a file you opened for me, read `~/.agents/rules/open-in-vim.md`. Never invoke `nvr` directly.
 - IMPORTANT: Before searching local files by content or name, read `~/.agents/rules/searching.md`.
 - IMPORTANT: When you use, change, or hit a problem in one of my CLIs (`slack`, `confluence`, `lattice`, `greenhouse`, `dfm`), read `~/.agents/rules/my-clis.md`.
 
