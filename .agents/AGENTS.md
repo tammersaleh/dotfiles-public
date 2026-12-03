@@ -112,7 +112,7 @@ person has no contact card, don't create one - ask first. Writes sync to
 iCloud across my devices.
 
 Full mechanics (calendar ID, DB paths, reminder-delivery details) live in the
-brain-cw repo's CLAUDE.md.
+brain-cw repo's AGENTS.md.
 
 # Secrets
 

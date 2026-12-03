@@ -5,8 +5,7 @@ export CLAUDE_CODE_HIDE_ACCOUNT_INFO=1
 # `CODING_AGENT=codex cl`.
 export CODING_AGENT=${CODING_AGENT:-claude}
 
-# The brain repo is not set up for Codex yet, so cb always starts Claude.
-alias cb="cd ~/brain/* && CODING_AGENT=claude cl"
+alias cb="cd ~/brain/* && cl"
 alias kb=cb
 
 # Start $CODING_AGENT.  Inside nvim run it directly, otherwise open it in an
