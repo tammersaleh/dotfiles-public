@@ -81,6 +81,8 @@ NEVER drive my real Chrome browser unless I've explicitly granted permission in 
 
 Invoking a skill whose SKILL.md says it drives Chrome (for example `linkedin-sourcing`) is that grant, for that run only.
 
+For authorized Chrome tasks in Codex CLI, if the standard Chrome tool returns `The browser access host is unavailable`, initialize the bundled Chrome client in `node_repl`.  Import `~/.codex/plugins/cache/openai-bundled/chrome/latest/scripts/browser-client.mjs` using `nodeRepl.homeDir` and `pathToFileURL` from `node:url`, then call `setupBrowserRuntime()`.  List `agent.browsers` and select the Chrome extension backend by ID.  Use `browser.user.openTabs()` for existing tabs and the bundled `docs/` for tab controls.  Use this fallback only for that connection error.  Honor all browser approval prompts and access denials.
+
 # Crit
 
 NEVER run `crit share` (or `crit share --qr`). Reviews stay local; do not publish them to crit.md. Even if I ask for a "shareable link," push back before running it.
