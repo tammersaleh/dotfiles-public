@@ -98,7 +98,7 @@ NEVER run `crit share` (or `crit share --qr`). Reviews stay local; do not publis
 This file is the global instruction file for every agent. It lives at `~/dotfiles/public/.agents/AGENTS.md`. `~/.claude/CLAUDE.md` and `~/.codex/AGENTS.md` are symlinks to it. Edit the real file, never a symlink.
 
 - Skills live in `~/.agents/skills/<name>/SKILL.md`. `~/.claude/skills/<name>` is a symlink.
-- Topic rules live in `~/.agents/rules/<topic>.md` and are listed under "Rules" below.
+- Topic rules live in `~/.agents/rules/<topic>.md` and are listed under "Rules" below. Each one also needs a symlink in `.claude/rules/` of its dotfiles repo, because Claude Code loads `~/.claude/rules/` at startup and skips pointer lines in long tasks. (Tammer, 2026-12-04)
 - Repos use `AGENTS.md` for instructions.
 - Claude Code: user-level MCP server configs live in `~/.claude.json` under `mcpServers`.
 - Codex: config and MCP servers live in `~/.codex/config.toml`.

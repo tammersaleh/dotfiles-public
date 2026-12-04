@@ -1,0 +1,1 @@
+../../.agents/rules/access-grants.md

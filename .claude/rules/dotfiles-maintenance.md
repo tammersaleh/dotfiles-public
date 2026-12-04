@@ -1,0 +1,1 @@
+../../.agents/rules/dotfiles-maintenance.md

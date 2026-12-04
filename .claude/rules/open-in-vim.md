@@ -1,0 +1,1 @@
+../../.agents/rules/open-in-vim.md
