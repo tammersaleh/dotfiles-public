@@ -87,6 +87,8 @@ Apply this fallback only when you are running in Codex CLI.  Claude Code, ChatGP
 
 For authorized Chrome tasks, if the standard Chrome tool returns `The browser access host is unavailable`, initialize the bundled Chrome client in `node_repl`.  Import `~/.codex/plugins/cache/openai-bundled/chrome/latest/scripts/browser-client.mjs` using `nodeRepl.homeDir` and `pathToFileURL` from `node:url`, then call `setupBrowserRuntime()`.  List `agent.browsers` and select the Chrome extension backend by ID.  Use `browser.user.openTabs()` for existing tabs and the bundled `docs/` for tab controls.  Use this fallback only for that connection error.  Honor all browser approval prompts and access denials.
 
+This fallback works around https://github.com/openai/codex/issues/57641.  Remove this subsection when that issue is fixed.
+
 # Crit
 
 NEVER run `crit share` (or `crit share --qr`). Reviews stay local; do not publish them to crit.md. Even if I ask for a "shareable link," push back before running it.
