@@ -19,6 +19,8 @@ brew bundle add --go  github.com/foo/bar --install   # go tool
 brew bundle add --npm NAME --install                 # npm package
 ```
 
-Or just edit `Brewfile` directly and run `~/packages/go`.
+Or edit `Brewfile` directly and run `~/packages/go`.
+
+When adding a Homebrew package, let Homebrew update itself and upgrade the other Brewfile packages as part of the install.  Use the full Brewfile for `brew bundle add --install`.
 
 `go` uses `set -Eeuo pipefail`, so any error aborts the whole run before later packages install. If it dies on an untrusted tap, run `brew trust <tap>` for each flagged tap, then re-run.

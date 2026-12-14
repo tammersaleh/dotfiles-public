@@ -149,7 +149,7 @@ accepts empty stdin silently. Capture the value, check its length, then pipe.
 
 # Installing Software
 
-Global tools/packages live in `~/dotfiles/public/packages/`. Before installing or updating anything, read `~/dotfiles/public/packages/README.md` and follow it - do not run `brew install`/`brew bundle` yourself or improvise.
+Global tools/packages live in `~/dotfiles/public/packages/`. Before installing or updating anything, follow `~/dotfiles/public/packages/README.md`.  When adding a Homebrew package, let Homebrew update itself and upgrade the other Brewfile packages as part of the install.
 
 # Read-only checks
 
