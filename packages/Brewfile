@@ -17,7 +17,6 @@ tap 'plaid/plaid-cli', trusted: true       # official Plaid CLI
 cask "gcloud-cli", postinstall: "${HOMEBREW_PREFIX}/bin/gcloud --quiet components update"
 cask '1password-cli'
 cask 'anomalyco/tap/hex'             # local voice dictation (anoma.ly/hex)
-cask 'codex'
 cask 'dopplerhq/doppler/doppler'     # doppler.com
 cask 'font-codicon'                  # VSCode font icons
 cask 'font-fira-code-nerd-font'
