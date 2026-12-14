@@ -30,3 +30,6 @@ cx() {
     nvim -c "terminal codex $*"
   fi
 }
+
+# Codex CLI bundled in the ChatGPT desktop app.
+__prependpath /Applications/ChatGPT.app/Contents/Resources/codex-cli/bin
