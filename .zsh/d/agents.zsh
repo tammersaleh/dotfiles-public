@@ -31,5 +31,5 @@ cx() {
   fi
 }
 
-# Codex CLI bundled in the ChatGPT desktop app.
-__prependpath /Applications/ChatGPT.app/Contents/Resources/codex-cli/bin
+# Keep codex-code-mode-host available after the ~/bin/codex wrapper.
+path+=(/Applications/ChatGPT.app/Contents/Resources/codex-cli/bin)

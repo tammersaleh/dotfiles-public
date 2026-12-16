@@ -1,0 +1,19 @@
+#!/usr/bin/env bash
+
+set -Eeuo pipefail
+shopt -s inherit_errexit
+trap 'echo "$0 failed at line $LINENO: $BASH_COMMAND" >&2' ERR
+[[ -v DEBUG ]] && set -x
+
+main() {
+  # Keep the caller's working directory.  The shared daemon can inherit a stale socket.
+  if [[ -n ${NVIM:-} ]]; then
+    local socket
+    socket=$(jq --null-input --compact-output --arg socket "$NVIM" '$socket')
+    set -- -c "shell_environment_policy.set.NVIM=$socket" "$@"
+  fi
+
+  exec /Applications/ChatGPT.app/Contents/Resources/codex-cli/bin/codex "$@"
+}
+
+main "$@"
