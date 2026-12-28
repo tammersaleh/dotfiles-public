@@ -1,0 +1,34 @@
+[tasks.test]
+run = ["go test ./...", "go vet ./..."]
+
+[tasks.build]
+depends = ["test"]
+run = """
+mkdir -p "$HOME/.local/bin"
+go build -o "$HOME/.local/bin/streamdeck-watchdog" .
+"""
+
+[tasks.install]
+depends = ["build"]
+run = """
+label=com.tammersaleh.streamdeck-watchdog
+domain="gui/$(id -u)"
+mkdir -p "$HOME/Library/LaunchAgents"
+file="$HOME/Library/LaunchAgents/$label.plist"
+sed "s|@HOME@|$HOME|g" "$label.plist" > "$file"
+plutil -lint "$file"
+if launchctl print "$domain/$label" >/dev/null 2>&1; then
+    launchctl bootout "$domain/$label"
+fi
+launchctl bootstrap "$domain" "$file"
+"""
+
+[tasks.uninstall]
+run = """
+label=com.tammersaleh.streamdeck-watchdog
+domain="gui/$(id -u)"
+if launchctl print "$domain/$label" >/dev/null 2>&1; then
+    launchctl bootout "$domain/$label"
+fi
+rm -f "$HOME/Library/LaunchAgents/$label.plist" "$HOME/.local/bin/streamdeck-watchdog"
+"""
