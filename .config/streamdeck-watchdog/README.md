@@ -1,8 +1,8 @@
 # Stream Deck watchdog
 
-A macOS LaunchAgent checks the running Stream Deck app's active log every 30 seconds.  If a Stream Deck Plus firmware read has failed for at least 10 seconds, it asks IOKit to reconnect that USB device by vendor ID, product ID and serial number.  It skips detached devices, suspended sessions and old app processes.
+A macOS LaunchAgent exits immediately when the CalDigit TS4 is absent.  With the TS4 attached, it checks the running Stream Deck app's active log every 30 seconds.  If a Stream Deck Plus firmware read has failed for at least 10 seconds, it asks IOKit to reconnect that USB device by vendor ID, product ID and serial number.  It skips detached devices, suspended sessions and old app processes.
 
-The watchdog records the attempt before the reset.  Only a later connection with a firmware version rearms it.  Resets must also be at least ten minutes apart.  After 90 seconds without confirmation, the watchdog requests one macOS notification.  Replug the Deck if recovery fails.
+The watchdog records the attempt before the reset.  Only a later connection with a firmware version rearms it.  Resets must also be at least ten minutes apart.  If the Deck is still attached after 90 seconds without confirmation, the watchdog requests one macOS notification.  Replug the Deck if recovery fails.
 
 ## Installation
 

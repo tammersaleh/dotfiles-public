@@ -13,6 +13,9 @@ import (
 )
 
 func main() {
+	if !docked("TS4 USB2.0 Hub") {
+		return
+	}
 	home, err := os.UserHomeDir()
 	if err != nil {
 		log.Fatal(err)
@@ -59,7 +62,7 @@ func check(path string, e Event, serial string) error {
 	if s == before {
 		return nil
 	}
-	if action == "reset" && !present(serial) {
+	if (action == "reset" || action == "notify") && !present(serial) {
 		return nil
 	}
 	// Persist the attempt before touching USB, even if the process dies mid-reset.

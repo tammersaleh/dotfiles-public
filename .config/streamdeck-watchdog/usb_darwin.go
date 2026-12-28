@@ -79,3 +79,14 @@ func reset(serial string) error {
 	}
 	return nil
 }
+
+func docked(name string) bool {
+	p := C.CString(name)
+	defer C.free(unsafe.Pointer(p))
+	hub := C.IOServiceGetMatchingService(0, C.CFDictionaryRef(C.IOServiceNameMatching(p)))
+	if hub == 0 {
+		return false
+	}
+	C.IOObjectRelease(hub)
+	return true
+}

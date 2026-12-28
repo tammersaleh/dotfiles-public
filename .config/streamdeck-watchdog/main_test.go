@@ -82,3 +82,21 @@ func TestAbsentDevice(t *testing.T) {
 		t.Fatal("absent device consumed an attempt")
 	}
 }
+
+func TestTravel(t *testing.T) {
+	if docked("absent test hub") {
+		t.Fatal("missing dock")
+	}
+	path := filepath.Join(t.TempDir(), "state")
+	pending := State{Reset: time.Now().Add(-time.Hour), Pending: true}
+	if err := save(path, pending); err != nil {
+		t.Fatal(err)
+	}
+	if err := check(path, Event{}, "IMPOSSIBLE/TEST"); err != nil {
+		t.Fatal(err)
+	}
+	s, err := load(path)
+	if err != nil || s.Notified || !s.Pending {
+		t.Fatal("unplugged deck must not notify or rearm")
+	}
+}
