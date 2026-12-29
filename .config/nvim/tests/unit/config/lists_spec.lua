@@ -297,8 +297,11 @@ describe("config.lists", function()
       assert.equals(1, row_for({ "- [ ] task", "  more about it" }, 2))
     end)
 
-    it("gives up at a plain parent", function()
-      assert.is_nil(row_for({ "- [ ] task", "    - mid", "        - leaf" }, 3))
+    it("skips plain parents to find the nearest checkbox", function()
+      assert.equals(2, row_for({ "- [ ] outer", "    - [ ] task", "        - mid", "            - leaf" }, 4))
+    end)
+
+    it("returns nil without a checkbox ancestor", function()
       assert.is_nil(row_for({ "- task", "    - sub" }, 2))
     end)
 

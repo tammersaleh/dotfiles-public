@@ -173,14 +173,13 @@ local function parent_row(row)
   return nil
 end
 
--- The row whose checkbox <leader>x should toggle for line `row`: the row
--- itself when its body is a checkbox item, else its parent when that is
--- one. Nil otherwise, so nothing outside the item is toggled.
+-- Toggle the current checkbox or the nearest checkbox ancestor.
 function M.checkbox_row(row)
   local _, _, item = line_item(row)
-  if item and item.checkbox then return row end
-  local prow, pitem = parent_row(row)
-  if prow and pitem.checkbox then return prow end
+  while row do
+    if item and item.checkbox then return row end
+    row, item = parent_row(row)
+  end
   return nil
 end
 

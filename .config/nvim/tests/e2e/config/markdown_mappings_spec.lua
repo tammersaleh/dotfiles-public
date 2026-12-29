@@ -57,6 +57,13 @@ describe("markdown mappings (with plugins)", function()
       assert.are.same({ 2, 6 }, h.get_cursor())
     end)
 
+    it("toggles a checkbox through multiple plain parents", function()
+      h.set_buf({ "- [ ] task", "    - a", "        - b", "            - leaf" })
+      h.set_cursor(4)
+      h.feed("<leader>x")
+      assert.are.same({ "- [x] task", "    - a", "        - b", "            - leaf" }, h.get_buf())
+    end)
+
     it("does nothing without a checkbox target", function()
       h.set_buf({ "- [ ] other", "- task", "    - sub" })
       h.set_cursor(3)
